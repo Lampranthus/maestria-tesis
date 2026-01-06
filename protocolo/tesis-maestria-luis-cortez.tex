@@ -1,0 +1,267 @@
+\documentclass{article}
+\usepackage{graphicx} % For logos
+\usepackage[spanish]{babel}
+\usepackage{titling} % For custom title
+\usepackage{biblatex}
+\usepackage{multirow}
+\usepackage{tabularx}
+\usepackage{pdflscape}
+\usepackage{tabularx}
+\usepackage{amssymb} % Para el símbolo \checkmark
+\addbibresource{references.bib}
+\usepackage[a4paper,top=2.5cm,bottom=2.5cm,left=3cm,right=2.5cm]{geometry}
+
+% Remove default title
+\renewcommand{\maketitle}{}
+
+\begin{document}
+	
+	% --- First page: logos, university, title, author, directors, signatures ---
+	\begin{center}
+		\begin{minipage}{0.2\textwidth}
+			\includegraphics[width=\linewidth]{Logo_UAS.png}
+		\end{minipage}
+		\begin{minipage}{0.55\textwidth}
+			\centering
+			{\Large \textbf{Universidad Autónoma de Sinaloa}}
+		\end{minipage}
+		\begin{minipage}{0.2\textwidth}
+			\raggedleft
+			\includegraphics[width=\linewidth]{LogoFCFM-UAS_Final.png}
+		\end{minipage}
+	\end{center}
+	
+	\vspace{1.5cm}
+	
+	\begin{center}
+		{\LARGE \textbf{Sistema de Comunicación Multi-Gigabit Ethernet Basado en FPGA para Aplicaciones en Física de Altas Energías}}\\[1cm]
+		\textbf{Por:} Ing. Luis Fernando Cortez Peñuelas \\[0.5cm]
+		\textbf{Directores de tesis:} Dr. Carlos Duarte Galván, Dr. Ildefonso León Monzón \\[2cm]
+	\end{center}
+	
+	\begin{center}
+		\textbf{Firmas:}\\[2cm]
+		\rule{7cm}{0.4pt}\\
+		Ing. Luis Fernando Cortez Peñuelas\\
+		Tesista Maestría en Física\\[2.5cm]
+		
+		\begin{minipage}{0.45\textwidth}
+			\centering
+			\rule{7cm}{0.4pt}\\
+			Dr. Carlos Duarte Galván\\
+			Director de tesis, Facultad de Ciencias Físico-Matemáticas
+		\end{minipage}
+		\hfill
+		\begin{minipage}{0.45\textwidth}
+			\centering
+			\rule{7cm}{0.4pt}\\
+			Dr. Ildefonso León Monzón\\
+			Director de tesis, Facultad de Ciencias Físico-Matemáticas
+		\end{minipage}
+	\end{center}
+	
+	\vfill
+	\begin{center}
+		Culiacán, Sinaloa — Octubre 2025
+	\end{center}
+	
+	\newpage
+	
+	% --- Table of Contents ---
+	\tableofcontents
+	\newpage
+	
+	% --- Sections ---
+	\section{Introducción}
+	En el Consejo Europeo para la Investigación Nuclear (CERN) se encuentra el Gran Colisionador de Hadrones (LHC), donde se desarrollan grandes experimentos como: CMS (Compact Muon Solenoid), ATLAS (A Toroidal LHC ApparatuS), LHCb (LHC beauty, refiriéndose al quark fondo) y ALICE (A Large Ion Collider Experiment). Este último se especializa en el estudio de la materia en condiciones extremas de temperatura y densidad, como las que se cree que existieron instantes después del Big Bang \cite{ALICELatest}.
+	
+	\begin{figure}[h]
+		\centering
+		\includegraphics[width=1\textwidth]{Images/alice detector.png}
+		\caption{Detector ALICE\cite{tesis_barros}.}
+		\label{fig:lpgbt_diagrama}
+	\end{figure}
+	
+	En el experimento ALICE existen contribuciones mexicanas a través de detectores como el FDD (Forward Diffractive Detector) y el V0+. Estos sistemas juegan un papel fundamental en la detección de partículas y en la caracterización de colisiones de iones pesados, contribuyendo al entendimiento de la formación y propiedades del plasma de quarks y gluones.
+	
+	En general, el funcionamiento de un detector de partículas moderno involucra diversos componentes, entre los que se incluyen plásticos centelladores, guías de luz, fotomultiplicadores tradicionales (PMTs) o de silicio (SiPMs), así como sistemas de instrumentación electrónica encargados de procesar y transmitir las señales. Una parte esencial de esta cadena es el sistema de adquisición de datos (DAQ), cuya tarea consiste en registrar la gran cantidad de información generada en cada colisión y transferirla hacia los sistemas de almacenamiento y análisis \cite{Upsurge}.
+	
+	Dado que en los experimentos del LHC se producen tasas de generación de datos del orden de varios terabits por segundo, la transmisión eficiente y confiable de esta información representa un reto tecnológico considerable. Para hacer frente a esta demanda, se han desarrollado protocolos y arquitecturas como el GBT (GigaBit Transceiver) y su evolución lpGBT \cite{GBT} \cite{lpGBT}, así como soluciones basadas en tecnologías ampliamente utilizadas en telecomunicaciones, como Ethernet \cite{EthernetFPGA}.
+	
+	En este contexto, la presente tesis se centra en el diseño e implementación de una arquitectura hardware en FPGA para transmisión de datos mediante Ethernet a velocidades multi-gigabit, con el objetivo de explorar su aplicabilidad en sistemas de física de altas energías. El uso de FPGAs permite integrar en un solo dispositivo funciones de control, procesamiento y transmisión, ofreciendo flexibilidad en el desarrollo de arquitecturas escalables y eficientes para los sistemas de adquisición de datos en experimentos como los del LHC.
+	
+	\newpage
+	\section{Antecedentes}
+	Actualmente, el LHC atraviesa diferentes fases de operación y actualizaciones planificadas. Existe una parada técnica larga (Long Shutdown) programada antes del año 2030, durante la cual se realizarán mejoras significativas en los experimentos. Una de las actualizaciones proyectadas es ALICE 3, en donde se plantea el uso de un nuevo detector denominado MuonID \cite{MuonIdentifier,Alice3}. Este sistema tendrá un número elevado de canales de lectura basados en fotomultiplicadores de silicio (SiPM). Para la digitalización de las señales se considera el uso de ASICs (Application-Specific Integrated Circuits) como el PETIROC2A, el cual puede procesar múltiples canales de forma simultánea. Cada tarjeta de adquisición estará equipada con un FPGA encargado de recolectar los datos de varios ASICs y transmitir la información a los sistemas superiores.
+	
+	El número de canales y la tasa de muestreo del MuonID imponen un requerimiento de transmisión de datos a muy alta velocidad. Esto obliga a evaluar tecnologías de comunicación capaces de operar en el rango multi-Gbps de manera confiable.
+	
+	En el CERN se desarrolló en 2007 el protocolo GBT (GigaBit Transceiver), diseñado específicamente para la transmisión de datos en ambientes de radiación. Este protocolo evolucionó al lpGBT, el cual permite hasta 10 Gbps con soporte para múltiples canales, control de temporización y tolerancia a radiación \cite{lpGBT}. Sin embargo, el uso del lpGBT requiere un ecosistema de hardware específico y no siempre resulta flexible para nuevas propuestas de instrumentación.
+	
+	\begin{figure}[h]
+		\centering
+		\includegraphics[width=1\textwidth]{Images/lpGBT_diagrama.png}
+		\caption{Diagrama de bloques de un enlace óptico resistente a la radiación que incorpora el lpGBT y componentes optoelectrónicos\cite{lpGBT}.}
+		\label{fig:lpgbt_diagrama}
+	\end{figure}
+	
+	Por otro lado, Ethernet es un protocolo ampliamente utilizado en telecomunicaciones e industria, que ofrece escalabilidad a velocidades de 1 Gbps, 10 Gbps y superiores. Ethernet tiene la ventaja de ser un estándar global con soporte tanto en hardware como en software, lo que facilita la integración con sistemas de adquisición basados en PC \cite{EthernetFPGA}. En aplicaciones de física de altas energías, Ethernet se presenta como una alternativa viable para la transmisión de datos desde los FPGAs hacia los sistemas de almacenamiento y análisis.
+	
+	En este trabajo se propone usar una FPGA y el protocolo Ethernet a 10 Gbps para crear un sistema de transmisión de datos. El objetivo es demostrar que esta arquitectura puede satisfacer las necesidades de futuros detectores y servir como alternativa escalable para sistemas de adquisición de datos de gran tamaño.
+	
+	\newpage
+	\section{Justificación}
+	Los experimentos en el LHC generan volúmenes de datos del orden de varios terabits por segundo. En particular, el detector MuonID propuesto para ALICE-3 contará con miles de canales basados en SiPM y ASICs como el PETIROC2A, lo que implica un requerimiento de transmisión de datos de varios gigabits por segundo hacia los sistemas de adquisición \cite{MuonIdentifier,Alice3}.
+	
+	El protocolo lpGBT desarrollado en CERN es una solución probada en ambientes de radiación, pero requiere hardware especializado y presenta limitaciones de flexibilidad para sistemas en desarrollo o en prototipado \cite{lpGBT}.
+	
+	Ethernet a velocidades multi-Gb/s es una tecnología estándar, ampliamente disponible en la industria, con soporte en hardware y software de bajo costo relativo. Esto permite integrar la comunicación de los FPGAs con las PC receptoras de manera directa, utilizando módulos ópticos y tarjetas de red comerciales. Además, la naturaleza estandarizada de Ethernet facilita el mantenimiento, actualización y escalabilidad del sistema en el futuro \cite{EthernetFPGA}.
+	
+	El uso de FPGAs como plataforma de desarrollo ofrece flexibilidad en el diseño, permitiendo integrar funciones de control, procesamiento y transmisión en un mismo dispositivo. Esto es fundamental en un detector como el MuonID, donde se requiere un sistema capaz de procesar la información de miles de canales y transmitirla de forma eficiente en tiempo real.
+	
+	\begin{figure}[h]
+		\centering
+		\includegraphics[width=1\textwidth]{Images/FEC.jpeg}
+		\caption{Diagrama de bloques de una tarjeta Front-End que incorpora comunicación lpGBT, Ethenet y USB diseñada para el detector MuonID.}
+		\label{fig:lpgbt_diagrama}
+	\end{figure}
+	
+	Por estas razones, resulta necesario diseñar, implementar y validar una arquitectura de transmisión de datos basada en FPGA y Ethernet a multi-Gbps. Este desarrollo no solo responde a los requerimientos del MuonID en ALICE, sino que también puede servir como base para otros sistemas de adquisición de datos en física de altas energías, donde la demanda de transmisión rápida y confiable de datos seguirá aumentando \cite{Upsurge,ALICELatest}.
+	
+	\newpage
+	\section{Planteamiento del problema}
+	La dificultad principal radica en que la cantidad de bits producidos por los dispositivos de adquisición es muy elevada, mientras que el tiempo disponible para enviarlos hacia la computadora receptora es limitado.
+	
+	En la práctica, esto implica que los canales de comunicación tradicionales no son suficientes para garantizar la transmisión continua y sin pérdidas de información. Por esta razón, resulta indispensable explorar enlaces de mayor velocidad, como Ethernet de 10 Gbps, que además permiten cubrir distancias del orden de decenas de metros, como ocurre en los laboratorios de investigación de gran escala.
+	
+	Actualmente, existen plataformas como la NetFPGA-SUME\cite{NetFPGA} que ofrecen soporte para 10GbE y que se utilizan en proyectos de investigación académica. No obstante, aún es necesario validar su desempeño en escenarios que simulen las condiciones de experimentos científicos de alta exigencia.
+	
+	Por tanto, el problema central que aborda este trabajo se puede resumir en la siguiente pregunta: ¿Es posible implementar un sistema Ethernet confiable a 10 Gbps entre una FPGA y una computadora para cumplir con las necesidades en los experimentos de altas energías?
+	
+	\section{Hipótesis y objetivos}
+	\subsection{Hipótesis}
+	Un sistema de comunicación basado en FPGA y protocolo Ethernet a 10 Gbps representa una opción viable y flexible para el prototipado y el desarrollo de sistemas de adquisición de datos.
+	
+	\subsection{Objetivo general}
+	Desarrollar y evaluar un sistema de transmisión de datos Ethernet a 10 Gbps sobre FPGA, caracterizando su rendimiento para determinar su viabilidad en aplicaciones de adquisición de datos de alta velocidad.
+	
+	\subsection{Objetivos específicos}
+	\begin{enumerate}
+		\renewcommand{\labelenumi}{\alph{enumi})}
+		\item Diseñar una arquitectura para un sistema de comunicación en FPGA, que permita implementar el protocolo Ethernet a velocidades de 10 Gbps.
+		\item Desarrollar e integrar el firmware necesario en el FPGA para la gestión del protocolo de comunicación y el control de flujo de datos.
+		\item Diseñar y montar un banco de pruebas que incluya los elementos de hardware y software requeridos para la validación del sistema de comunicación.
+		\item Evaluar el desempeño del sistema de comunicación.
+	\end{enumerate}
+	
+	\newpage
+	\section{Metodología}
+	
+	
+	\subsection*{1. Revisión bibliográfica}
+	\begin{itemize}
+		\item Investigación de las tecnologías relacionadas con la transmisión de datos de alta velocidad en experimentos de altas enegías.
+	\end{itemize}
+	
+	\subsection*{2. Diseño del sistema de comunicación}
+	\begin{itemize}
+		\item Definición del sistema de comunicación y sus características.
+		\item Definición de la arquitectura en FPGA.
+		\item Selección de módulos ópticos, interfaz física y componentes para la PC receptora.
+	\end{itemize}
+	
+	\subsection*{3. Desarrollo del banco de pruebas}
+	Montaje del entorno experimental que incluya:
+	\begin{itemize}
+		\item La tarjeta NetFPGA-SUME como dispositivo emisor de datos.
+		\item Una computadora equipada con tarjeta de red compatible con 10GbE como receptor.
+		\item Conexión mediante fibra óptica.
+		
+	\end{itemize}
+	
+	\subsection*{4. Desarrollo del firmware y software}
+	\begin{itemize}
+		\item Desarrollo del firmware del sistema de comunicación.
+		\item Desarrollo de software para controlar la trasmisión y recepcion de datos.
+		
+	\end{itemize}
+	
+	\subsection*{5. Pruebas y validación del sistema}
+	\begin{itemize}
+		
+		\item Generación de datos de prueba en la FPGA para pruebas de trasmisión.
+		
+		\item Verificación funcional de transmisión a 10 Gbps.
+		
+		\item Medición de:
+		\begin{itemize}
+			\item Tasa de transferencia efectiva.
+			\item Latencia de comunicación.
+			\item Pérdida de paquetes o errores de transmisión.
+		\end{itemize}
+		\
+		\item Pruebas con diferentes longitudes de fibra óptica.
+	\end{itemize}
+	
+	\subsection*{6. Análisis de resultados}
+	\begin{itemize}
+		\item Interpretación de los resultados obtenidos en las pruebas experimentales.
+		\item Discusión de la factibilidad del sistema de comunicación implementado para aplicaciones en detectores de partículas.
+	\end{itemize}
+	
+	\newpage
+	\begin{landscape}
+		\section{Cronograma de actividades}
+		\begin{table}[h!]
+			\centering
+			\renewcommand{\arraystretch}{2} % Espaciado entre filas
+			\begin{tabularx}{203mm}{|c|c|c|c|c|c|c|c|c|c|c|c|c|c|}
+				\hline
+				\multirow{2}{*}{\Large{\textbf{Actividad}}} & \multicolumn{4}{ c| }{\textbf{2025}} & \multicolumn{9}{ c| }{\textbf{2026}} \\ \cline{2-14}
+				& \textbf{Sep} & \textbf{Oct} & \textbf{Nov} & \textbf{Dic} & \textbf{Ene} & \textbf{Feb} 
+				& \textbf{Mar} & \textbf{Abr} & \textbf{May} & \textbf{Jun} & \textbf{Jul} & \textbf{Ago} & \textbf{Sep} \\ \hline
+				
+				Revisión bibliográfica 
+				& \checkmark & \checkmark &  &  &  &  &  &  &  &  &  &  &  \\ \hline
+				
+				Diseño del sistema de comunicación 
+				& \checkmark & \checkmark & \checkmark &  &  &  &  &  &  &  &  &  &  \\ \hline
+				
+				Desarrollo del banco de pruebas
+				
+				&  & \checkmark & \checkmark & \checkmark &  &  &  &  &  &  &  &  &  \\ \hline
+				
+				Desarrollo del firmware y software 
+				&  &  & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark &  &  &  &  \\ \hline
+				
+				Pruebas y validación del sistema
+				&  &  &  & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark &  &  &  \\ \hline
+				
+				Análisis de resultados obtenidos
+				&  &  &  &  & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark &  &  \\ \hline
+				
+				Escritura de tesis 
+				&  &  &  &  &  & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark  & \checkmark \\ \hline
+				
+				Examen de grado 
+				&  &  &  &  &  &  &  &  &  &  &  & \checkmark & \checkmark \\ \hline
+				
+			\end{tabularx}
+			\caption{Cronograma de actividades del proyecto (septiembre 2025 – septiembre 2026).}
+		\end{table}
+	\end{landscape}
+	\newpage
+	
+	\section{Resultados esperados}
+	Al finalizar el desarrollo de este proyecto se espera obtener los siguientes resultados:
+	\begin{itemize}
+		\item Un sistema de comunicación basado en FPGA y protocolo Ethernet, capaz de transmitir a 10 Gbps.
+		\item Un banco de pruebas operativo que integre la FPGA, la computadora receptora y la infraestructura óptica necesaria para la comunicación a alta velocidad.
+		\item Un informe técnico que documente la implementación, pruebas y análisis de resultados, evaluando la viabilidad del sistema como opción para futuros sistemas de adquisición de datos.
+	\end{itemize}
+	
+	\newpage
+	\printbibliography[heading=bibnumbered,title={Referencias}]
+	\newpage
+	
+\end{document}
