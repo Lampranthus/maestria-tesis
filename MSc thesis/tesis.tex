@@ -1,55 +1,26 @@
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%                         FORMATO DE TESIS UMSNH                               %
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-% based on Harish Bhanderi's PhD/MPhil template, then Uni Cambridge
-% http://www-h.eng.cam.ac.uk/help/tpl/textprocessing/ThesisStyle/
-% corrected and extended in 2007 by Jakob Suckale, then MPI-iCBG PhD programme
-% and made available through OpenWetWare.org - the free biology wiki
-
-%                     Under GNU License v3
-% Adaptado para UNAM: @Tepexic
-% ADAPTADO PARA UMSNH:  @arturolp
-
 \documentclass[twoside,11pt]{Latex/Classes/PhDthesisPSnPDF} % "thesisUMSNH" para formato de la UMSNH
 %         PUEDEN INCLUIR EN ESTE ESPACIO LOS PAQUETES EXTRA, O BIEN, EN EL ARCHIVO "PhDthesisPSnPDF.cls" EN "./Latex/Classes/"
 
 % Estos paquetes son opcionales y a necesidad de cada quien:
-\usepackage{blindtext}                             % Para insertar texto dummy, de ejemplo, pues.
 \usepackage{amssymb, amsmath, amsbsy, amsfonts}    % ECUACIONES Y SÍMBOLOS MATEMÁTICOS
 \usepackage{listings}                    % PERMITE AGREGAR CÓDIGO DE LENGUAJES  DE PROGRAMACIÓN (DOCUMENTACIÓN EN GOOGLE)
 \usepackage{mathdots}                    % para el comando \iddots
 \usepackage{mathrsfs}                    % para formato de letra en ecuaciones
 \usepackage[round, sort, numbers]{natbib}  % Personalizar la bibliografía a gusto de cada quien
 
-% Note:
-% The \blindtext or \Blindtext commands throughout this template generate dummy text
-% to fill the template out. These commands should all be removed when 
-% writing thesis content.
-
-
 \include{Latex/Macros/MacroFile1}           % Archivo con funciones útiles
-
-
-
-
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %                                   DATOS                                      %
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\title{Sistema de Comunicación Multi-Gigabit Ethernet Basado en FPGA para Aplicaciones en Física de Altas Energías}
-\author{LIC. Luis Fernando Cortez Peñuelas} 
-\facultad{Facultad Ciencias Físico-Matemáticas}                 % Nombre de la facultad/escuela
-\escudofacultad{Latex/Classes/Escudos/fi_azul} % Aquí ponen la ruta y nombre del escudo de su facultad, actualmente, la carpeta Latex/Classes/Escudos cuenta con los siguientes escudos:
-% "fi_azul" Facultad de ingenieria en color azul
-% "fi_negro" Facultad de ingenieria en color negro
-% "fc_azul" Facultad de ciencias en color azul
-% "fc_negro" Facultad de ciencias en color negro
-% "fmed_grande" Facultad de medicina UMSNH
-% Se agradecen sus aportaciones de escudos a jebus.velazquez@gmail.com
+\title{DESARROLLO Y CARACTERIZACIÓN DE UN ENLACE DE COMUNICACIÓN BASADO EN FPGA Y 10GbE PARA APLICACIONES DE ADQUISICIÓN DE DATOS EN FÍSICA DE ALTAS ENERGÍAS}
+\author{LIC. Luis Fernando Cortez Peñuelas}
+\facultad{Facultad Ciencias Físico-Matemáticas}
+\escudofacultad{Latex/Classes/Escudos/fi_azul}
 
 \degree{Maestro en Física}                 % Carrera
-\directorp{Dr. Carlos Duarte Galván}      % Director de tesis
-\directors{Dr. Ildefonso León Monzón}     % Director de tesis
+\directorp{Dr. Carlos Duarte Galván}       % Director de tesis
+\directors{Dr. Ildefonso León Monzón}      % Director de tesis
 %\tutor{Nombre  Tutor }                    % Tutor de tesis, si aplica
 \degreedate{2026}                          % Año de la fecha del examen
 \lugar{Octubre de}                         % Fecha
@@ -89,10 +60,9 @@
 %                  PRÓLOGO                          %
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \frontmatter
-\include{Agradecimientos/Dedicatoria}       % Comentar línea si no se usa
-\include{Agradecimientos/Agradecimientos}   % Comentar línea si no se usa 
-\include{Declaracion/Declaracion}           % Comentar línea si no se usa
-\include{Resumen/Resumen}                   % Comentar línea si no se usa
+\include{Agradecimientos/Dedicatoria} 
+\include{Agradecimientos/Agradecimientos} 
+\include{Resumen/Resumen}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %                   ÍNDICES                         %
@@ -112,11 +82,8 @@
 % the main text starts here with the introduction, 1st chapter,...
 \mainmatter
 \def\baselinestretch{1.5}                   % Interlineado de 1.5
-\include{Capitulo1/introduccion}            % ~10 páginas - Explicar el propósito de la tesis
-\include{Capitulo2/marco_teorico}           % ~20 páginas - Poner un contexto a la tesis, hacer referencia a trabajos actuales en el tema
-\include{Capitulo3/diseno_experimento}      % ~20 páginas - Explicar el problema en específico que se va a resolver, la metodología y experimentos/métodos utilizados
-\include{Capitulo4/resultados_y_analisis}   % ~20 páginas - Presentar los resultados tal cual son, y analizarlos.
-\include{Capitulo5/conclusiones}            % ~5 páginas - Resumir lo que se hizo y lo que no y comentar trabajos futuros sobre el tema
+\include{Capitulo1/capitulo1}         		% Introducción: Explicar el propósito de la tesis
+\include{Capitulo2/capitulo2}           	% El Modelo Estándar de la Física de Partículas
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %                   APÉNDICES                       %
@@ -130,13 +97,6 @@
 % existen varios estilos de bilbiografía, pueden cambiarlos a placer
 \bibliographystyle{apalike} % otros estilos pueden ser abbrv, acm, alpha, apalike, ieeetr, plain, siam, unsrt
 
-%El formato trae otros estilos, o pueden agregar uno que les guste:
-%\bibliographystyle{Latex/Classes/PhDbiblio-case} % title forced lower case
-%\bibliographystyle{Latex/Classes/PhDbiblio-bold} % title as in bibtex but bold
-%\bibliographystyle{Latex/Classes/PhDbiblio-url} % bold + www link if provided
-%\bibliographystyle{Latex/Classes/jmb} % calls style file jmb.bst
-
 \bibliography{Bibliografia/referencias}             % Archivo .bib
-
 
 \end{document}

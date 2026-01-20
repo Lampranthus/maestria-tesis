@@ -1,0 +1,151 @@
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%           Capítulo 2: El Modelo Estándar de la Física de Partículas
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\chapter{El Modelo Estándar de la Física de Partículas}
+
+La física de partículas estudia los componentes más elementales de la materia y las interacciones fundamentales que actúan entre ellos. A partir de resultados experimentales obtenidos durante varias décadas, se ha desarrollado un marco teórico que describe con alta precisión estos componentes y sus interacciones.
+
+El Modelo Estándar de la física de partículas es la teoría que describe las partículas subatómicas fundamentales conocidas y tres de las cuatro fuerzas fundamentales de la naturaleza: la interacción electromagnética—que describe las fuerzas entre partículas cargadas eléctricamente y la luz—, la interacción débil—que explica procesos como la desintegración radiactiva y la fusión nuclear a nivel subatómico—y la interacción fuerte—responsable de la fuerza nuclear que mantiene unidos a los quarks dentro de los hadrones—. La cuarta fuerza fundamental, la gravitación, no está incluida en este modelo.
+
+El Modelo Estándar no solo clasifica las partículas, sino que también describe de manera cuantitativa cómo interactúan entre sí mediante el intercambio de campos mediadores. Su validez ha sido confirmada experimentalmente en un amplio rango de energías, lo que lo convierte en la base de la física de partículas moderna.
+
+\section{Formulación Teórica}
+
+Desde el punto de vista matemático, el Modelo Estándar de la física de partículas es una teoría cuántica de campos relativista y renormalizable basada en la simetría de gauge local del grupo unitario producto \(SU(3)_{C} \times SU(2)_{L} \times U(1)_{Y}\). Dado el teorema de Noether, surge una ley de conservación asociada para cada simetría continua.
+
+Este grupo de simetría surge de las simetrías incorporadas postuladas de la teoría efectiva:
+
+\begin{itemize}
+	\item \textbf{Simetría global de Poincaré}, la simetría de la relatividad especial que incluye la simetría bajo traslaciones, rotaciones y boosts. Como resultado, se conserva el cuadrimomento. La representación irreducible de Wigner del grupo de Poincaré involucra un índice de espín entero o semientero que introduce naturalmente bosones y fermiones.
+	\item  Invarianza bajo \textbf{simetrías gauge locales}. Para el grupo de simetría del Modelo Estándar, esto conduce a otro conjunto de tres cantidades conservadas, llamada hipercarga débil Y, isospín débil \(T_{3}\) y color \(C\).
+\end{itemize}
+
+Las fuerzas fundamentales son trasportadas por bosones gauge que actúan como campos mediadores. La tabla \ref{tab:grupos-simetria} los enumera para los diferentes grupos de simetría del Modelo Estándar y asocia las cargas conservadas y contantes de acoplamiento.
+
+%%%%%%%%Tabla Nombres de parámetros
+\begin{table}[ht]                             %Inicia el entorno table debajo del texto
+	\centering\                                     %   centra la tabla
+	\begin{tabular}{||c | c | c | c ||}                     %inicia entorno tabular con doble línea en las orillas, 2 columnas con el contenido centrado (c)
+		\hline                                          %inserta línea horizontal
+		\hline
+		Grupo de simetría & Bosón gauge & Carga asociada & Acoplamiento \\
+		\hline
+		\hline
+		$U(1)_{Y}$ & $B_{\mu}$ & Hipercarga débil & $g_{Y}$ \\
+		\hline
+		$SU(2)_{L}$ & $W_{\mu}^{a} (a=1,2,3)$ & Isospín débil & $g_{w}$ \\
+		\hline
+		$SU(3)_{C}$ & $G_{\mu}^{a} (a=1,...,8)$ & Color & $g_{s}$ \\
+		\hline
+		\hline
+	\end{tabular}
+	\caption{Resumen de los grupos de simetría del Modelo Estándar con los correspondientes bosones gauge, carga asociada y constantes de acoplamiento. Los bosones actúan como mediadores de las diferentes fuerzas}
+	\label{tab:grupos-simetria}                              %etiqueta para referencia
+\end{table}
+
+\section{Interacción Electro-débil}
+
+La existencia de neutrinos como partículas eléctricamente neutras obliga a mejorar el modelo teórico puro del Modelo Estándar presentado hasta ahora, ya que \(U(1)_{Y}\) no permite la neutralidad y, por lo tanto, no puede atribuirse al grupo de simetría de la Electrodinámica Cuántica (QED).
+
+Para superar este problema, se requiere una rotación de \(SU(2)_{L} \times U(1)_{Y}\) a \(SU(2)_{w} \times U(1)_{em}\), introduciendo el ángulo de mezcla débil \(\theta_{W}\), también llamado ángulo de Weinberg:
+
+\begin{equation}
+	\sin{\theta_{W}} = \frac{g_{w}}{\sqrt{g_{w}^{2} + g_{Y}^{2}}}.
+\end{equation}
+
+Mediante esta mezcla, la carga eléctrica \(Q\), la cantidad elemental en QED, se relaciona con la hipercarga débil \(Y\) y el isospín \(T_{3}\) mediante:
+
+\begin{equation}
+	Q = T_{3} + \frac{1}{2}Y
+\end{equation}
+
+Consistentemente, los bosones gauge también se mezclan según la rotación:
+
+\begin{equation}
+	\left( \begin{matrix}
+	A_{\mu} \\
+	Z_{\mu}
+	\end{matrix} \right) = \left( \begin{matrix}
+	\cos{\theta_{w}} & \sin{\theta_{w}} \\
+	-\sin{\theta{w}} & \cos{\theta_{w}}
+	\end{matrix} \right) \left( \begin{matrix}
+	B_{\mu} \\
+	W_{\mu}^{3}
+	\end{matrix} \right).
+\end{equation}
+
+\begin{equation}
+	W_{\mu}^{\pm} = \frac{1}{\sqrt{2}} \left( W_{\mu}^{1} \mp iW_{\mu}^{2} \right).
+\end{equation}
+
+En esta representación, las expresiones matemáticas resultantes, \(A_{\mu}\), \(Z_{\mu}\) y \(W_{\mu}^{\pm}\) ahora pueden identificarse con los bosones gauge físicos del fotón (\(\gamma\)), el bosón \(Z\) y los bosones \(W\).
+
+\section{Interacción Fuerte}
+
+El sector de la interacción fuerte, descrito con el grupo de simetría \(SU(3)_{C}\) del Modelo Estándar, está mediado por gluones. Dos propiedades peculiares se manifiestan en la Cromodinámica Cuántica (QCD):
+
+\begin{itemize}
+	\item \textbf{Confinamiento:} La fuerza entre partículas aumenta con a separación. Por lo tanto, los quarks no pueden aislarse, ya que la energía del campo de gluones excita un nuevo par de quarks que confina el primer quark mencionado antes de una posible liberación. Los quarks siempre están confinados en hadrones.
+	\item \textbf{Libertad asintótica:} Debido a que la fuerza de QCD disminuye con la distancia decreciente, las partículas se denominan asintóticamente libres, especialmente a altas energías. Esta propiedad predice la existencia de plasma de quarks y gluones.
+\end{itemize}
+
+Para la carga de QCD, los colores, son tres estados diferentes posibles, denominados rojo, verde y azul al estilo del espacio de color RGB.
+
+Los quarks como constituyentes de hadrones observables incolores portan un color o anticolor y componen hadrones combinando un quark coloreado y un quark anticoloreado (los llamados mesones) o tres quarks de diferentes colores (o anticolores, llamados bariones). Los ocho gluones mediadores de fuerzas de QCD se dividen en seis que cambian de color y dos neutros en color.
+
+\section{Ruptura Espontánea de Simetría y Masas}
+
+La descripción matemática del Modelo Estándar presentada hasta ahora solo permite partículas sin masa. Esto obviamente contradice la observación.
+
+Las masas se insertan en el Modelo Estándar mediante el mecanismo de Higgs por ruptura espontanea de simetría. Se introduce un campo escalar adicional H (bosón de Higgs) con calor esperado del vacío \(\nu\).
+
+La fuerza del acoplamiento del campo de Higgs con una partícula (bosón o fermión) se correlaciona directamente con la masa de la partícula. Dos parámetros libres ($\lambda$ y $\mu$) son introducidos por este mecanismo para definir el potencial de este campo, y deductivamente, la masa del bosón de Higgs, que por lo tanto no es predicha pro el mismo:
+
+\begin{equation}
+	m_{H}^{2} = -2\mu^{2} = 2\lambda \nu^{2}.
+\end{equation}
+
+Los términos de masa para los bosones gauge del sector electro-débil están dados por:
+
+\begin{equation}
+	m_{W^{\pm}} = \frac{g_{w}\nu}{2}\text{, } m_{Z} = \frac{g_{w}\nu}{2\cos{\theta_{w}}}\text{, y } m_{\gamma} = 0.
+\end{equation}
+
+Las masas de los fermiones están dadas por:
+
+\begin{equation}
+	m_{f} = \frac{1}{\sqrt{2}} \nu y_{f},
+\end{equation}
+
+donde $y_{f}$ son los llamados acoplamientos de Yukawa específicos de cada fermión.
+
+\section{Contenido de Materia}
+
+Las partículas elementales mencionadas anteriormente pueden ordenarse. Una primera diferenciación es el espín, introducido por el grupo de Poincaré, separando fermiones (valor semientero) de bosones (valor entero). Una segunda distinción es la participación de las partículas en la fuerza fuerte, aquellas que interactúan fuertemente se llaman quarks, las otras (partículas "ligeras") se llaman leptones.
+
+Una jerarquía superpuesta en el sector fermiónico es introducida por el espectro de masas agrupándolos en tres generaciones. En todas las generaciones, las propiedades de las partículas excepto la masa son idénticas.
+
+La figura \ref{fig:standar-model} da visión general del contenido de materia del Modelo Estándar, agrupado en quarks, leptones y bosones gauge.
+
+\begin{figure}
+	\centering
+	\includegraphics[width=\textwidth]{Capitulo2/figs/Standard_Model_of_Elementary_Particles.pdf}
+	\caption{La figura original muestra una representación esquemática de las partículas elementales del Modelo Estándar con sus masas, cargas eléctricas y espines indicados, así como su interacción con las fuerzas fundamentales a través de sus respectivos bosones gauge.}            %Pie de imagen
+	\label{fig:standar-model}                            %nombre de referencia
+\end{figure}
+
+\section{Verificación Experimental}
+
+Numerosos experimentos en el campo de la física de partículas han ayudado a manifestar el Modelo Estándar como una teoría fundamental que está bien de cuerdo a la naturaleza.
+
+La imagen presentada en la figura \ref{fig:standar-model} no ha estado completa hasta muy recientemente. Para dar ejemplo, el descubrimiento del leptón más pesado, el leptón $\tau$, fue en 1975, los bosones $W$ y $Z$ fueron descubiertos en 1983, el descubrimiento experimental del quark top predicho pro el Modelo Estándar solo pudo afirmarse en 1995, y el bosón de Higgs no puedo ser descubierto antes de los enormes esfuerzos experimentales en el LHC en 2012.
+
+\section{Imperfecciones, Deficiencias y Limitaciones}
+
+Aunque el Modelo Estándar es una teoría bien establecida de predicciones (parcialmente) verificadas experimentalmente, carece de varios aspectos y deja espacio para mejoras.
+
+La primera gran falla del Modelo Estándar es su incapacidad para describir la gravitación como la cuarta fuerza fundamental. Otro punto insatisfactorio del Modelo Estándar son sus parámetros libres y la representación bastante complicada del grupo unitario producto de \(SU(3)_{C} \times SU(2)_{L} \times U(1)_{Y}\), incluyendo la peculiar forma de la mezcla electro-débil. El mecanismo de Higgs da una buena descripción matemática de la masa dentro del Modelo Estándar, pero al precio de otro parámetro libre adicional para cada fermión.
+
+Por lo tanto, el Modelo Estándar nunca puede ser la descripción final de la naturaleza y se considera una teoría de campos efectiva. El esfuerzo combinado de físicos teóricos y experimentales de partículas buscan teorías más generales (Teoría de la gran unificación, GUT) y su verificación en un entorno experimental. Sin embargo, el Modelo Estándar puede ser válido hasta la escala de energía GUT ($1x10^{16}GeV$).
